@@ -1,0 +1,14 @@
+{
+  "agents": {
+    "opencode-local-cli": {
+      "display_name": "OpenCode (installed CLI)",
+      "description": "Run the installed OpenCode CLI as a headless worker; choose an approved model explicitly.",
+      "maturity": "preview",
+      "argv": ["opencode", "run", "--format", "json"],
+      "prompt_transport": "stdin",
+      "model_args": ["--model", "{model}"],
+      "discover_models_argv": ["opencode", "models"],
+      "models": ["opencode/deepseek-v4.1-flash-free", "ollama/gemma4:12b-mlx"]
+    }
+  }
+}

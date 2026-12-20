@@ -1,0 +1,13 @@
+# OpenCode adapter for Agent Orchestrator
+
+Status: **preview**. Tested against OpenCode v2.6.5 and Agent Orchestrator commit `8d9b897c49500e8e1b54ec8028352544db95618d`, using a disposable local Git repository. The plugin is not installed by this setup and the temporary evaluation checkout may be deleted by macOS.
+
+`agent-adapters.json` adds `opencode-local-cli`, which invokes `opencode run --format json`, feeds the task through stdin, and requires the model to be specified. OpenCode listed `opencode/deepseek-v4.1-flash-free` and `ollama/gemma4:12b-mlx` at test time. Each real launch must explicitly pin its `--model` and matching `--approved-executor`; the model list in this config is descriptive, not a security allowlist. The tested OpenCode command successfully invoked DeepSeek Free, edited a single disposable file, ran a Python check and returned output. Codex independently reviewed the result and recorded the review. The full automatic Codex planning/review/repair loop and Gemma execution have not been tested.
+
+The test runner returned `usage_summary: null` even though OpenCode output included token and cost fields. Do not rely on this adapter/orchestrator to enforce a Codex five-hour allowance, a dollar budget, or model usage quotas. The OpenCode adapter exposes no hard cost or max-turn controls. Set task timeouts and executor allowlists, prohibit paid fallbacks, and stop if the user says usage is low. Do not assume timeout or elapsed time authorizes paid escalation.
+
+The orchestrator's file-scope checks poll Git changes and can detect/stop a worker after a violation, but are not an OS security sandbox; they cannot reliably prevent all outside-workspace or network effects. Create a separate version-controlled test copy; exclude credentials, runtime state, `.venv` and logs. The actual Pocket Companion project was not a Git repository when checked. Never initialize/commit over potentially live work without carefully examining and excluding secrets. Keep the current demo server and firmware unchanged during an orchestrator trial. Device UI approval and upload coordination remain mandatory.
+
+Do not put private task text or credentials in this configuration. Agent Orchestrator stores job output locally; OpenCode may send prompt and code to the selected model provider. Verify privacy for the selected model.
+
+The dependency is open-source third-party software and was not installed or security-audited. Check its revision and supported CLI options before each upgrade. To inspect a previously checked-out copy, use `python3 <orchestrator>/plugins/agent-orchestrator/scripts/cli_agent_job.py doctor --cli opencode-local-cli --config <absolute-path-to-agent-adapters.json>`.

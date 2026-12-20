@@ -1,0 +1,7 @@
+build/
+*.bin
+*.elf
+*.map
+*.d
+*.o
+.DS_Store

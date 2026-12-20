@@ -221,3 +221,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pocket Orbit local and sensitive runtime data
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.state/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
+client_secret*.json
+server/bin/
+*.wav
+*.aiff
+*.mp3
+*.bin
+*.elf
+*.map
+*.o
